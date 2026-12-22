@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { contact, hospital } from '../../data.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
 
 export const NAV_LINKS = [
   { to: '/', label: { en: 'Home', gu: 'હોમ' } },
@@ -55,7 +56,7 @@ export function Navbar() {
             aria-label={hospital.name.en}
           >
             <img
-              src="/images/logo-horizontal.png"
+              src={asset('images/logo-horizontal.png')}
               alt={hospital.name.en}
               className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-12"
             />
@@ -179,7 +180,7 @@ export function Navbar() {
             >
               <div className="flex items-center justify-between border-b border-[#E3EAE5] px-6 py-5">
                 <img
-                  src="/images/logo-horizontal.png"
+                  src={asset('images/logo-horizontal.png')}
                   alt={hospital.name.en}
                   className="h-9 w-auto object-contain"
                 />

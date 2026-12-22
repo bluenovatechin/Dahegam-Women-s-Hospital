@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer.jsx';
 import { Navbar } from './components/Navbar.jsx';
 import { Preloader } from './components/Preloader.jsx';
@@ -42,7 +42,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <BrowserRouter>
+        <HashRouter>
           <ScrollToTop />
           <Preloader />
           <ScrollProgress />
@@ -53,7 +53,7 @@ export default function App() {
             </main>
             <Footer />
           </div>
-        </BrowserRouter>
+        </HashRouter>
       </LanguageProvider>
     </MotionConfig>
   );

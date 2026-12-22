@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { hospital } from '../../data.js';
+import { asset } from '../utils/asset.js';
 
 export function Preloader() {
   const [visible, setVisible] = useState(true);
@@ -64,7 +65,7 @@ export function Preloader() {
             </svg>
 
             <motion.img
-              src="/images/emblem-mark.png"
+              src={asset('images/emblem-mark.png')}
               alt={hospital.name.en}
               initial={{ opacity: 0, scale: 0.86 }}
               animate={{ opacity: 1, scale: 1 }}

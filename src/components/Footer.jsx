@@ -2,6 +2,7 @@ import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contact, doctors, hospital } from '../../data.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
 import { LotusDivider } from './IndianMotifs.jsx';
 import { NAV_LINKS } from './Navbar.jsx';
 
@@ -20,7 +21,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block">
               <img
-                src="/images/logo-stacked.png"
+                src={asset('images/logo-stacked.png')}
                 alt={hospital.name.en}
                 className="h-28 w-auto object-contain"
               />

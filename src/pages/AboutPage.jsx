@@ -4,6 +4,7 @@ import { LotusDivider } from '../components/IndianMotifs.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
 
 export function AboutPage() {
   const { lang, t } = useLanguage();
@@ -86,7 +87,7 @@ export function AboutPage() {
           <Reveal delay={0.12} className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[2rem] border border-[#E3EAE5] shadow-[0_24px_60px_-30px_rgba(24,74,32,0.22)]">
               <img
-                src="/images/hospital-suite.jpg"
+                src={asset('images/hospital-suite.jpg')}
                 alt="Minimalist maternity recovery room aesthetic"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"

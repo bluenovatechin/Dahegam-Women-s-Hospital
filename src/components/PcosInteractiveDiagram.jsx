@@ -3,6 +3,7 @@ import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { educationalDiagrams } from '../../data.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
 
 /**
  * Interactive anatomical guide pinned cleanly onto the custom-illustrated
@@ -113,7 +114,7 @@ export function PcosInteractiveDiagram() {
         <div className="relative overflow-hidden rounded-[2rem] border border-[#E3EAE5] bg-white p-3 shadow-[0_18px_50px_-30px_rgba(24,74,32,0.18)] sm:p-5">
           <div className="relative aspect-[4/3] w-full">
             <img
-              src="/images/pcos-diagram.jpg"
+              src={asset('images/pcos-diagram.jpg')}
               alt={diagram.title}
               className="h-full w-full object-contain"
               loading="lazy"

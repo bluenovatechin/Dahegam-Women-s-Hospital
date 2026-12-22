@@ -8,6 +8,7 @@ import { LotusDivider, SubtleMandalaRing } from '../components/IndianMotifs.jsx'
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { ServiceIcon } from '../components/ServiceIcon.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
 
 const FEATURED_SERVICE_IDS = [
   'maternity-painless-delivery',
@@ -181,7 +182,7 @@ export function HomePage() {
               <div className="relative overflow-hidden arch-frame border border-[#E3EAE5] bg-[#F5F9F6] shadow-[0_30px_70px_-30px_rgba(24,74,32,0.28)] aspect-[3/4]">
                 <motion.img
                   style={{ y: imageY }}
-                  src="/images/hero-mother-baby.jpg"
+                  src={asset('images/hero-mother-baby.jpg')}
                   alt="Indian mother cradling her newborn at Dahegam Women's Hospital"
                   className="h-[112%] w-full object-cover object-center -mt-[4%]"
                 />
@@ -195,7 +196,7 @@ export function HomePage() {
                 className="absolute -bottom-5 -left-4 sm:-left-8 flex items-center gap-3.5 rounded-2xl border border-[#E3EAE5] bg-white/95 backdrop-blur-md px-4.5 py-3.5 shadow-[0_18px_40px_-20px_rgba(24,74,32,0.25)]"
               >
                 <img
-                  src="/images/emblem-mark.png"
+                  src={asset('images/emblem-mark.png')}
                   alt=""
                   className="h-10 w-10 object-contain shrink-0"
                   aria-hidden="true"
@@ -331,7 +332,7 @@ export function HomePage() {
           <Reveal className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[2rem] border border-[#E3EAE5] shadow-[0_24px_60px_-30px_rgba(24,74,32,0.22)]">
               <img
-                src="/images/pregnancy-nutrition.jpg"
+                src={asset('images/pregnancy-nutrition.jpg')}
                 alt="Healthy Indian vegetarian pregnancy nutrition"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
