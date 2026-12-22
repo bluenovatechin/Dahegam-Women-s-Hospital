@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-forest: #184A20;
+  --color-brand-forest-deep: #113517;
+  --color-brand-forest-soft: #EBF2EC;
+  --color-brand-teal: #64B1B9;
+  --color-brand-teal-deep: #3E8E97;
+  --color-brand-teal-soft: #EFF7F8;
+  --color-brand-cerulean: #409FCB;
+  --color-brand-gold: #C2A46C;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FAFBFA;
+  --color-surface-tint: #F4F8F5;
+  --color-ink: #142018;
+  --color-ink-muted: #526158;
+  --color-ink-subtle: #78887E;
+  --color-line: #E3EAE5;
+
+  --font-display: "Cormorant Garamond", "Noto Serif Gujarati", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-gu: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  --font-gu-display: "Noto Serif Gujarati", "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+  }
+
+  html[lang="gu"] {
+    font-family: var(--font-gu);
+  }
+
+  html[lang="gu"] .font-display {
+    font-family: var(--font-gu-display);
+    letter-spacing: 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-gu {
+  font-family: var(--font-gu);
+}
+
+/* Subtle minimalist Indian jaali lattice pattern at ultra-low opacity */
+.bg-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23184A20' stroke-opacity='0.045' stroke-width='0.9'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3Ccircle cx='28' cy='28' r='8'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='56' cy='0' r='5'/%3E%3Ccircle cx='0' cy='56' r='5'/%3E%3Ccircle cx='56' cy='56' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Soft Indian architectural jharokha-inspired arch frame */
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f9f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8cbc0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #184a20;
+}
+
+/* Clean print layout for the Pregnancy Diet Chart */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+}
