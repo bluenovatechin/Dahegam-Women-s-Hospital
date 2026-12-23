@@ -58,7 +58,7 @@ export function Footer() {
             <ul className="mt-5 space-y-4">
               {doctors.map((doc) => (
                 <li key={doc.id}>
-                  <Link to="/doctors" className="group block">
+                  <Link to={`/doctors/${doc.id}`} className="group block">
                     <p className="text-sm font-semibold text-[#142018] transition-colors group-hover:text-[#184A20]">
                       {t(doc.name)}
                     </p>

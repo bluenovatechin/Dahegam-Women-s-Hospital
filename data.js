@@ -164,6 +164,7 @@ export const doctors = [
   {
     id: "dr-keyur-patel",
     order: 1,
+    photo: null,
     name: {
       en: "Dr. Keyur Patel",
       gu: "ડૉ. કેયુર પટેલ",
@@ -179,6 +180,25 @@ export const doctors = [
       en: "Gynecologist",
       gu: "ગાયનેકોલોજીસ્ટ",
     },
+    tagline: {
+      en: "Maternity, Gynecology & Women's Surgical Care",
+      gu: "પ્રસુતિ, સ્ત્રીરોગ અને સર્જિકલ સારવાર",
+    },
+    bio: {
+      en: "Dr. Keyur Patel (M.S.) is a specialist gynecologist at Dahegam Women's Hospital. Detailed academic background, surgical fellowships, and clinical milestones can be updated directly in data.js.",
+      gu: "ડૉ. કેયુર પટેલ (એમ.એસ.) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે. શૈક્ષણિક યોગ્યતા અને વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+    },
+    focusAreas: [
+      { id: "maternity-painless-delivery", en: "Maternity & Painless Delivery", gu: "પ્રસુતિગૃહ અને દર્દ રહિત સુવાવડ" },
+      { id: "uterus-operations", en: "Open & Stitchless Uterus Surgery", gu: "ગર્ભાશયના ટાંકાવાળા અને ટાંકા વગરના ઓપરેશન" },
+      { id: "video-laparoscopy-hysteroscopy", en: "Video Laparoscopy & Hysteroscopy", gu: "ઓપરેટીવ વિડીયો લેપ્રોસ્કોપી અને હિસ્ટ્રોસ્કોપી" },
+      { id: "gynecology-diagnosis-treatment", en: "Gynecological Diagnosis & Treatment", gu: "સ્ત્રીરોગ નિદાન અને સારવાર" },
+    ],
+    // Optional future fields — fill in when provided by the hospital
+    registrationNumber: null,
+    experienceYears: null,
+    consultationTimings: null,
+    languages: ["English", "ગુજરાતી", "हिन्दी"],
     appearsIn: [
       {
         file: "IMG-20261216-WA0013.jpg",
@@ -193,6 +213,7 @@ export const doctors = [
   {
     id: "dr-kiran-parekh",
     order: 2,
+    photo: null,
     name: {
       en: "Dr. Kiran Parekh",
       gu: "ડૉ. કિરણ પારેખ",
@@ -204,6 +225,24 @@ export const doctors = [
       en: "Managing Director",
       gu: "મેનેજિંગ ડિરેક્ટર",
     },
+    tagline: {
+      en: "Hospital Leadership, Patient Care & Administration",
+      gu: "હોસ્પિટલ સંચાલન, દર્દી સેવા અને માર્ગદર્શન",
+    },
+    bio: {
+      en: "Dr. Kiran Parekh serves as Managing Director of Dahegam Women's Hospital, guiding patient services and hospital operations in Dahegam, Gandhinagar. Detailed qualifications and biography can be updated directly in data.js.",
+      gu: "ડૉ. કિરણ પારેખ દહેગામ વુમન્સ હોસ્પિટલમાં મેનેજિંગ ડિરેક્ટર તરીકે હોસ્પિટલ સંચાલન અને દર્દી સેવાઓનું માર્ગદર્શન આપે છે. વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+    },
+    focusAreas: [
+      { id: "deluxe-and-special-rooms", en: "Deluxe (A.C.) & Special Room Care", gu: "ડીલક્ષ રૂમ (એ.સી.) તથા સ્પેશ્યલ રૂમની સગવડ" },
+      { id: "maternity-painless-delivery", en: "Patient Experience & Maternity Support", gu: "પ્રસુતિ અને દર્દી સેવા વ્યવસ્થાપન" },
+      { id: "infertility-treatment-center", en: "Hospital Programs & Outreach", gu: "હોસ્પિટલ સેવાઓ અને આરોગ્ય માર્ગદર્શન" },
+      { id: "family-planning-center", en: "Community Women's Health", gu: "મહિલા આરોગ્ય અને પરિવાર કલ્યાણ" },
+    ],
+    registrationNumber: null,
+    experienceYears: null,
+    consultationTimings: null,
+    languages: ["English", "ગુજરાતી", "हिन्दी"],
     appearsIn: [
       {
         file: "media_1797998603873_9440a0ae.jpg",
@@ -214,6 +253,7 @@ export const doctors = [
   {
     id: "dr-akash-sutariya",
     order: 3,
+    photo: null,
     name: {
       en: "Dr. Akash Sutariya",
       enPrintedVerbatim: "Dr.Akash Sutariya",
@@ -229,6 +269,24 @@ export const doctors = [
       enPrintedVerbatim: "GYNECOLOGIST",
       gu: "ગાયનેકોલોજીસ્ટ",
     },
+    tagline: {
+      en: "Obstetrics, Infertility, Laparoscopy & Women's Wellness",
+      gu: "પ્રસુતિ, વંધ્યત્વ નિવારણ, લેપ્રોસ્કોપી અને સ્ત્રીરોગ સારવાર",
+    },
+    bio: {
+      en: "Dr. Akash Sutariya (M.B.D.G.O.) is a specialist gynecologist at Dahegam Women's Hospital, featured across the hospital's official cover, services brochure, and letterhead. Detailed training and clinical biography can be updated directly in data.js.",
+      gu: "ડૉ. આકાશ સુતરીયા (એમ.બી.ડી.જી.ઓ.) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે. શૈક્ષણિક યોગ્યતા અને વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+    },
+    focusAreas: [
+      { id: "maternity-painless-delivery", en: "Maternity & Painless Delivery", gu: "પ્રસુતિગૃહ અને દર્દ રહિત સુવાવડ" },
+      { id: "infertility-treatment-center", en: "Infertility & Family Planning", gu: "વંધ્યત્વ નિવારણ અને કુટુંબ નિયોજન" },
+      { id: "sonography-department", en: "Sonography & Cancer Screening", gu: "સોનોગ્રાફી અને કેન્સરની તપાસ" },
+      { id: "menopause-clinic", en: "Menopause & Puberty Clinics", gu: "મેનોપોઝ અને પ્યુબર્ટી ક્લીનીક" },
+    ],
+    registrationNumber: null,
+    experienceYears: null,
+    consultationTimings: null,
+    languages: ["English", "ગુજરાતી", "हिन्दी"],
     appearsIn: [
       {
         file: "IMG-20261216-WA0013.jpg",

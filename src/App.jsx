@@ -8,6 +8,7 @@ import { ScrollProgress } from './components/ScrollProgress.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
 import { ContactPage } from './pages/ContactPage.jsx';
+import { DoctorProfilePage } from './pages/DoctorProfilePage.jsx';
 import { DoctorsPage } from './pages/DoctorsPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { PatientCarePage } from './pages/PatientCarePage.jsx';
@@ -29,6 +30,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/doctors" element={<DoctorsPage />} />
+        <Route path="/doctors/:doctorId" element={<DoctorProfilePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/patient-care" element={<PatientCarePage />} />
         <Route path="/contact" element={<ContactPage />} />
