@@ -33,8 +33,8 @@ export function HomePage() {
 
   const trustHighlights = [
     {
-      value: '02',
-      label: { en: 'Specialist Gynecologists', gu: 'નિષ્ણાત ગાયનેકોલોજીસ્ટ' },
+      value: '03',
+      label: { en: 'Doctors & Leadership', gu: 'ડૉક્ટર્સ અને મેનેજમેન્ટ' },
     },
     {
       value: '12',
@@ -207,8 +207,8 @@ export function HomePage() {
                   </p>
                   <p className="text-[11px] text-[#526158]">
                     {lang === 'en'
-                      ? 'Dr. Akash Sutariya · Dr. Keyur Patel'
-                      : 'ડૉ. આકાશ સુતરીયા · ડૉ. કેયુર પટેલ'}
+                      ? 'Dr. Keyur Patel · Dr. Kiran Parekh · Dr. Akash Sutariya'
+                      : 'ડૉ. કેયુર પટેલ · ડૉ. કિરણ પારેખ · ડૉ. આકાશ સુતરીયા'}
                   </p>
                 </div>
               </motion.div>
@@ -316,7 +316,7 @@ export function HomePage() {
             </Link>
           </Reveal>
 
-          <StaggerGroup className="mt-12 grid gap-7 md:grid-cols-2">
+          <StaggerGroup className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {doctors.map((doctor) => (
               <StaggerItem key={doctor.id}>
                 <DoctorCard doctor={doctor} />

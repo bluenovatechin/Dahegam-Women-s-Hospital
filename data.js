@@ -162,8 +162,58 @@ export const contact = {
 
 export const doctors = [
   {
-    id: "dr-akash-sutariya",
+    id: "dr-keyur-patel",
     order: 1,
+    name: {
+      en: "Dr. Keyur Patel",
+      gu: "ડૉ. કેયુર પટેલ",
+      nameNote:
+        "Printed in Gujarati only across the provided images; English spelling is transliterated directly from ડૉ. કેયુર પટેલ.",
+    },
+    qualification: {
+      en: "M.S.",
+      gu: "એમ.એસ.",
+      letterheadCombinedVerbatim: "એમ.એસ.(ગાયનેકોલોજીસ્ટ)",
+    },
+    specialty: {
+      en: "Gynecologist",
+      gu: "ગાયનેકોલોજીસ્ટ",
+    },
+    appearsIn: [
+      {
+        file: "IMG-20261216-WA0013.jpg",
+        location: "Front cover, right blue badge (Gujarati)",
+      },
+      {
+        file: "IMG-20261216-WA0019.jpg",
+        location: "Official letterhead, top-left (Gujarati)",
+      },
+    ],
+  },
+  {
+    id: "dr-kiran-parekh",
+    order: 2,
+    name: {
+      en: "Dr. Kiran Parekh",
+      gu: "ડૉ. કિરણ પારેખ",
+      nameNote:
+        "Printed in Gujarati as ડૉ. કિરણ પારેખ on the shared hospital banner screenshot; English spelling is transliterated directly.",
+    },
+    qualification: null,
+    specialty: {
+      en: "Managing Director",
+      gu: "મેનેજિંગ ડિરેક્ટર",
+    },
+    appearsIn: [
+      {
+        file: "media_1797998603873_9440a0ae.jpg",
+        location: "Hospital banner screenshot (ડૉ. કિરણ પારેખ — Managing Director)",
+      },
+    ],
+  },
+  {
+    id: "dr-akash-sutariya",
+    order: 3,
     name: {
       en: "Dr. Akash Sutariya",
       enPrintedVerbatim: "Dr.Akash Sutariya",
@@ -191,35 +241,6 @@ export const doctors = [
       {
         file: "IMG-20261216-WA0019.jpg",
         location: "Official letterhead, top-right (Gujarati)",
-      },
-    ],
-  },
-  {
-    id: "dr-keyur-patel",
-    order: 2,
-    name: {
-      en: "Dr. Keyur Patel",
-      gu: "ડૉ. કેયુર પટેલ",
-      nameNote:
-        "Printed in Gujarati only across the provided images; English spelling is transliterated directly from ડૉ. કેયુર પટેલ.",
-    },
-    qualification: {
-      en: "M.S.",
-      gu: "એમ.એસ.",
-      letterheadCombinedVerbatim: "એમ.એસ.(ગાયનેકોલોજીસ્ટ)",
-    },
-    specialty: {
-      en: "Gynecologist",
-      gu: "ગાયનેકોલોજીસ્ટ",
-    },
-    appearsIn: [
-      {
-        file: "IMG-20261216-WA0013.jpg",
-        location: "Front cover, right blue badge (Gujarati)",
-      },
-      {
-        file: "IMG-20261216-WA0019.jpg",
-        location: "Official letterhead, top-left (Gujarati)",
       },
     ],
   },

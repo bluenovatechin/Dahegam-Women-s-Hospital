@@ -63,7 +63,9 @@ export function Footer() {
                       {t(doc.name)}
                     </p>
                     <p className="mt-0.5 text-xs text-[#526158]">
-                      {t(doc.qualification)} · {t(doc.specialty)}
+                      {doc.qualification
+                        ? `${t(doc.qualification)} · ${t(doc.specialty)}`
+                        : t(doc.specialty)}
                     </p>
                   </Link>
                 </li>

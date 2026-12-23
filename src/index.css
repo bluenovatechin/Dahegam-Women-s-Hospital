@@ -89,6 +89,7 @@
 
 /* Clean print layout for the Pregnancy Diet Chart */
 @media print {
+
   header,
   footer,
   .no-print {

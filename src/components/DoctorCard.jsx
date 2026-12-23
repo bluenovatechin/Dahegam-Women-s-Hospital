@@ -3,8 +3,9 @@ import { contact } from '../../data.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const INITIALS_MAP = {
-  'dr-akash-sutariya': 'AS',
   'dr-keyur-patel': 'KP',
+  'dr-kiran-parekh': 'KP',
+  'dr-akash-sutariya': 'AS',
 };
 
 export function DoctorCard({ doctor, detailed = false }) {
@@ -48,21 +49,34 @@ export function DoctorCard({ doctor, detailed = false }) {
 
       {/* Credentials block */}
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E6E8] bg-[#EFF7F8] px-3.5 py-1.5 text-xs font-semibold text-[#1A6481]">
-          <Award className="h-3.5 w-3.5" />
-          <span>{doctor.qualification.en}</span>
-        </span>
-        <span className="font-gu inline-flex items-center rounded-full border border-[#DCE6DF] bg-[#F5F9F6] px-3.5 py-1.5 text-xs font-medium text-[#184A20]">
-          {doctor.qualification.gu}
-        </span>
+        {doctor.qualification ? (
+          <>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E6E8] bg-[#EFF7F8] px-3.5 py-1.5 text-xs font-semibold text-[#1A6481]">
+              <Award className="h-3.5 w-3.5" />
+              <span>{doctor.qualification.en}</span>
+            </span>
+            <span className="font-gu inline-flex items-center rounded-full border border-[#DCE6DF] bg-[#F5F9F6] px-3.5 py-1.5 text-xs font-medium text-[#184A20]">
+              {doctor.qualification.gu}
+            </span>
+          </>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E6E8] bg-[#EFF7F8] px-3.5 py-1.5 text-xs font-semibold text-[#1A6481]">
+            <Award className="h-3.5 w-3.5" />
+            <span>{t(doctor.specialty)}</span>
+          </span>
+        )}
       </div>
 
       {detailed && (
         <div className="mt-6 space-y-4 border-t border-[#ECF1EE] pt-6 text-sm leading-relaxed text-[#526158]">
           <p>
-            {lang === 'en'
-              ? `${doctor.name.en} (${doctor.qualification.en}) serves as a specialist ${doctor.specialty.en.toLowerCase()} at Dahegam Women's Hospital, providing dedicated care across maternity, gynecology, and women's health services.`
-              : `${doctor.name.gu} (${doctor.qualification.gu}) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ${doctor.specialty.gu} તરીકે પ્રસુતિ, સ્ત્રીરોગ અને મહિલા આરોગ્યની સેવાઓ આપે છે.`}
+            {doctor.qualification
+              ? lang === 'en'
+                ? `${doctor.name.en} (${doctor.qualification.en}) serves as a specialist ${doctor.specialty.en.toLowerCase()} at Dahegam Women's Hospital, providing dedicated care across maternity, gynecology, and women's health services.`
+                : `${doctor.name.gu} (${doctor.qualification.gu}) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ${doctor.specialty.gu} તરીકે પ્રસુતિ, સ્ત્રીરોગ અને મહિલા આરોગ્યની સેવાઓ આપે છે.`
+              : lang === 'en'
+                ? `${doctor.name.en} serves as ${doctor.specialty.en} at Dahegam Women's Hospital.`
+                : `${doctor.name.gu} દહેગામ વુમન્સ હોસ્પિટલમાં ${doctor.specialty.gu} તરીકે સેવા આપે છે.`}
           </p>
 
           <div className="rounded-2xl bg-[#FAFCFA] p-4 border border-[#EDF2EE]">

@@ -57,11 +57,10 @@ export function PatientCarePage() {
             <button
               type="button"
               onClick={() => setActiveMealId('all')}
-              className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                activeMealId === 'all'
-                  ? 'bg-[#184A20] text-white'
-                  : 'border border-[#E3EAE5] bg-[#FAFBFA] text-[#526158] hover:text-[#184A20]'
-              }`}
+              className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${activeMealId === 'all'
+                ? 'bg-[#184A20] text-white'
+                : 'border border-[#E3EAE5] bg-[#FAFBFA] text-[#526158] hover:text-[#184A20]'
+                }`}
             >
               {lang === 'en' ? 'All Day (7 Slots)' : 'આખા દિવસનો ચાર્ટ'}
             </button>
@@ -72,11 +71,10 @@ export function PatientCarePage() {
                   key={meal.id}
                   type="button"
                   onClick={() => setActiveMealId(meal.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#184A20] text-white'
-                      : 'border border-[#E3EAE5] bg-white text-[#526158] hover:border-[#64B1B9] hover:text-[#184A20]'
-                  }`}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${active
+                    ? 'bg-[#184A20] text-white'
+                    : 'border border-[#E3EAE5] bg-white text-[#526158] hover:border-[#64B1B9] hover:text-[#184A20]'
+                    }`}
                 >
                   {t(meal.mealTime)}
                 </button>
@@ -160,7 +158,7 @@ export function PatientCarePage() {
       </section>
 
       {/* INTERACTIVE PCOS / OVARY GUIDE */}
-      <section className="no-print border-t border-[#E3EAE5] bg-[#FAFBFA] py-20 sm:py-24">
+      {/* <section className="no-print border-t border-[#E3EAE5] bg-[#FAFBFA] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3E8E97]">
@@ -181,7 +179,7 @@ export function PatientCarePage() {
 
           <PcosInteractiveDiagram />
         </div>
-      </section>
+      </section> */}
     </PageTransition>
   );
 }

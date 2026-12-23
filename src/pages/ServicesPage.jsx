@@ -56,9 +56,8 @@ export function ServicesPage() {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`relative rounded-full px-4.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
-                    active ? 'text-white' : 'text-[#526158] hover:text-[#184A20] border border-[#E3EAE5] bg-white'
-                  }`}
+                  className={`relative rounded-full px-4.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${active ? 'text-white' : 'text-[#526158] hover:text-[#184A20] border border-[#E3EAE5] bg-white'
+                    }`}
                 >
                   {active && (
                     <motion.span

@@ -129,11 +129,10 @@ export function PcosInteractiveDiagram() {
                   onMouseEnter={() => setActiveId(pin.id)}
                   style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
                   aria-label={pin.label}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold transition-all cursor-pointer sm:h-8 sm:w-8 ${
-                    isActive
-                      ? 'z-20 scale-115 border-white bg-[#184A20] text-white shadow-[0_0_0_6px_rgba(100,177,185,0.28)]'
-                      : 'z-10 border-white bg-[#409FCB] text-white shadow-md hover:scale-110 hover:bg-[#184A20]'
-                  }`}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold transition-all cursor-pointer sm:h-8 sm:w-8 ${isActive
+                    ? 'z-20 scale-115 border-white bg-[#184A20] text-white shadow-[0_0_0_6px_rgba(100,177,185,0.28)]'
+                    : 'z-10 border-white bg-[#409FCB] text-white shadow-md hover:scale-110 hover:bg-[#184A20]'
+                    }`}
                 >
                   {index + 1}
                 </button>
@@ -185,16 +184,14 @@ export function PcosInteractiveDiagram() {
                   key={pin.id}
                   type="button"
                   onClick={() => setActiveId(pin.id)}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#184A20] text-white shadow-sm'
-                      : 'bg-white text-[#314037] border border-[#E7EEE9] hover:border-[#64B1B9]'
-                  }`}
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-all cursor-pointer ${isActive
+                    ? 'bg-[#184A20] text-white shadow-sm'
+                    : 'bg-white text-[#314037] border border-[#E7EEE9] hover:border-[#64B1B9]'
+                    }`}
                 >
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-[#EFF7F8] text-[#1A6481]'
-                    }`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-[#EFF7F8] text-[#1A6481]'
+                      }`}
                   >
                     {index + 1}
                   </span>

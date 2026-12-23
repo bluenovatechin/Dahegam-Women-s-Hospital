@@ -23,8 +23,8 @@ export function DoctorsPage() {
       />
 
       <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <StaggerGroup className="grid gap-8 md:grid-cols-2">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <StaggerGroup className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {doctors.map((doctor) => (
               <StaggerItem key={doctor.id}>
                 <DoctorCard doctor={doctor} detailed />

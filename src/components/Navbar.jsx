@@ -42,11 +42,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`no-print fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white/90 backdrop-blur-md border-b border-[#E3EAE5] shadow-[0_6px_30px_-18px_rgba(24,74,32,0.18)]'
-            : 'bg-white/75 backdrop-blur-sm border-b border-transparent'
-        }`}
+        className={`no-print fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+          ? 'bg-white/90 backdrop-blur-md border-b border-[#E3EAE5] shadow-[0_6px_30px_-18px_rgba(24,74,32,0.18)]'
+          : 'bg-white/75 backdrop-blur-sm border-b border-transparent'
+          }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
@@ -73,11 +72,10 @@ export function Navbar() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-[#184A20]'
-                      : 'text-[#526158] hover:text-[#184A20]'
-                  }`}
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${isActive
+                    ? 'text-[#184A20]'
+                    : 'text-[#526158] hover:text-[#184A20]'
+                    }`}
                 >
                   {t(item.label)}
                   {isActive && (
@@ -103,22 +101,20 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                  lang === 'en'
-                    ? 'bg-[#184A20] text-white shadow-sm'
-                    : 'text-[#526158] hover:text-[#184A20]'
-                }`}
+                className={`rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${lang === 'en'
+                  ? 'bg-[#184A20] text-white shadow-sm'
+                  : 'text-[#526158] hover:text-[#184A20]'
+                  }`}
               >
                 EN
               </button>
               <button
                 type="button"
                 onClick={() => setLang('gu')}
-                className={`font-gu rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                  lang === 'gu'
-                    ? 'bg-[#184A20] text-white shadow-sm'
-                    : 'text-[#526158] hover:text-[#184A20]'
-                }`}
+                className={`font-gu rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${lang === 'gu'
+                  ? 'bg-[#184A20] text-white shadow-sm'
+                  : 'text-[#526158] hover:text-[#184A20]'
+                  }`}
               >
                 ગુજ
               </button>
@@ -210,11 +206,10 @@ export function Navbar() {
                       >
                         <NavLink
                           to={item.to}
-                          className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium transition-colors ${
-                            isActive
-                              ? 'bg-[#EBF2EC] text-[#184A20]'
-                              : 'text-[#314037] hover:bg-[#F6FAF7]'
-                          }`}
+                          className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium transition-colors ${isActive
+                            ? 'bg-[#EBF2EC] text-[#184A20]'
+                            : 'text-[#314037] hover:bg-[#F6FAF7]'
+                            }`}
                         >
                           <span>{t(item.label)}</span>
                           {isActive && (
