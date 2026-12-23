@@ -7,7 +7,7 @@ import { asset } from '../utils/asset.js';
 const INITIALS_MAP = {
   'dr-keyur-patel': 'KP',
   'dr-kiran-parekh': 'KP',
-  'dr-akash-sutariya': 'AS',
+  'dr-aakash-sutariya': 'AS',
 };
 
 export function DoctorCard({ doctor, detailed = false }) {
@@ -85,20 +85,6 @@ export function DoctorCard({ doctor, detailed = false }) {
       {detailed && (
         <div className="mt-6 space-y-4 border-t border-[#ECF1EE] pt-5 text-sm leading-relaxed text-[#526158]">
           <p>{t(doctor.bio)}</p>
-
-          <div className="rounded-2xl border border-[#EDF2EE] bg-[#FAFCFA] p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#78887E]">
-              {lang === 'en' ? 'Listed On Official Materials' : 'સત્તાવાર સાહિત્યમાં નોંધ'}
-            </p>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#526158]">
-              {doctor.appearsIn.map((item) => (
-                <li key={item.file} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#64B1B9]" />
-                  <span>{item.location}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       )}
 

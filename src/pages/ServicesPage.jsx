@@ -1,10 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { contact, services, servicesSectionTitle } from '../../data.js';
+import { LotusDivider } from '../components/IndianMotifs.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { PageTransition, Reveal } from '../components/Reveal.jsx';
+import { PhotoCard } from '../components/PhotoCard.jsx';
+import { PndtNotice } from '../components/PndtNotice.jsx';
+import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { ServiceIcon } from '../components/ServiceIcon.jsx';
+import { getGuideByService, servicePath } from '../content/treatmentGuides.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const CATEGORY_LABELS = {
@@ -18,6 +23,8 @@ const CATEGORY_LABELS = {
   facility: { en: 'Rooms', gu: 'રૂમ સગવડ' },
   gynecology: { en: 'Gynecology', gu: 'સ્ત્રીરોગ' },
 };
+
+const CLINICAL_PHOTO_IDS = ['labour-room', 'operation-theatre', 'baby-warmer', 'sonography'];
 
 export function ServicesPage() {
   const { lang, t } = useLanguage();
@@ -105,10 +112,40 @@ export function ServicesPage() {
                   <p className="font-gu mt-2 text-sm text-[#6B7B71]">
                     {lang === 'en' ? service.title.gu : service.title.en}
                   </p>
+
+                  {getGuideByService(service.id) && (
+                    <Link
+                      to={servicePath(service.id)}
+                      aria-label={`${lang === 'en' ? 'Read more' : 'વધુ વાંચો'}: ${t(service.title)}`}
+                      className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#184A20] after:absolute after:inset-0 after:content-['']"
+                    >
+                      <span>{lang === 'en' ? 'Read more' : 'વધુ વાંચો'}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  )}
                 </motion.article>
               ))}
             </AnimatePresence>
           </motion.div>
+
+          {/* Clinical Spaces */}
+          <div className="mt-20">
+            <Reveal>
+              <h2 className="font-display text-3xl font-semibold text-[#142018] sm:text-4xl">
+                {lang === 'en' ? 'Inside Our Clinical Rooms' : 'અમારા સારવાર વિભાગો'}
+              </h2>
+              <LotusDivider align="left" className="my-5" />
+            </Reveal>
+            <StaggerGroup className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
+              {CLINICAL_PHOTO_IDS.map((id) => (
+                <StaggerItem key={id}>
+                  <PhotoCard id={id} />
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+
+            <PndtNotice />
+          </div>
 
           {/* Inquiry Footer Strip */}
           <Reveal className="mt-16 rounded-[2rem] border border-[#E3EAE5] bg-[#FAFBFA] p-8 text-center sm:p-10">

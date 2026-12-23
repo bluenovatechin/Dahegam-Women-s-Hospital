@@ -8,14 +8,10 @@ import { NAV_LINKS } from './Navbar.jsx';
 
 export function Footer() {
   const { lang, t } = useLanguage();
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${hospital.name.en}, ${contact.address.en.full}`
-  )}`;
-
   return (
     <footer className="no-print relative overflow-hidden border-t border-[#E3EAE5] bg-[#FAFBFA]">
       <div className="pointer-events-none absolute inset-0 bg-jaali opacity-60" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-28 sm:px-6 lg:pb-10 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
@@ -88,6 +84,7 @@ export function Footer() {
                 </span>
                 {contact.phone.display}
               </a>
+              <p>{t(contact.hours.emergency)}</p>
 
               <div className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EFF7F8] text-[#3E8E97]">
@@ -99,7 +96,7 @@ export function Footer() {
               </div>
 
               <a
-                href={mapsUrl}
+                href={contact.maps.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3E8E97] transition-colors hover:text-[#184A20]"
@@ -117,6 +114,14 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {hospital.name.en} ({hospital.name.gu}).{' '}
             {lang === 'en' ? 'All rights reserved.' : 'સર્વાધિકાર સુરક્ષિત.'}
+          </p>
+          <p className="flex gap-5">
+            <Link to="/privacy" className="py-1 transition-colors hover:text-[#184A20]">
+              {lang === 'en' ? 'Privacy Policy' : 'પ્રાઇવસી પોલિસી'}
+            </Link>
+            <Link to="/terms" className="py-1 transition-colors hover:text-[#184A20]">
+              {lang === 'en' ? 'Terms of Use' : 'ઉપયોગની શરતો'}
+            </Link>
           </p>
           <p className="font-medium text-[#526158]">
             {contact.address.parts.city}, {contact.address.parts.district} —{' '}

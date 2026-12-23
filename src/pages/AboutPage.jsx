@@ -1,10 +1,31 @@
 import { BedDouble, CheckCircle2, HeartHandshake, Leaf, ShieldCheck } from 'lucide-react';
-import { hospital } from '../../data.js';
+import { hospital, hospitalPhotos } from '../../data.js';
 import { LotusDivider } from '../components/IndianMotifs.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
+import { PhotoGallery } from '../components/PhotoGallery.jsx';
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { asset } from '../utils/asset.js';
+
+const GALLERY_PHOTO_IDS = [
+  'reception',
+  'entrance',
+  'waiting-lounge',
+  'consulting-room-door',
+  'consulting-room',
+  'director-room-door',
+  'director-room',
+  'sonography',
+  'labour-room',
+  'operation-theatre',
+  'baby-warmer',
+  'suite-deluxe-signs',
+  'deluxe-room',
+  'deluxe-room-view',
+  'patient-bed',
+  'baby-cradle',
+  'pharmacy',
+];
 
 export function AboutPage() {
   const { lang, t } = useLanguage();
@@ -87,8 +108,8 @@ export function AboutPage() {
           <Reveal delay={0.12} className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[2rem] border border-[#E3EAE5] shadow-[0_24px_60px_-30px_rgba(24,74,32,0.22)]">
               <img
-                src={asset('images/hospital-suite.jpg')}
-                alt="Minimalist maternity recovery room aesthetic"
+                src={asset(hospitalPhotos['deluxe-room'].src)}
+                alt={hospitalPhotos['deluxe-room'].alt}
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />
@@ -98,12 +119,34 @@ export function AboutPage() {
                 </span>
                 <p className="text-xs font-medium text-[#142018]">
                   {lang === 'en'
-                    ? 'Representative design aesthetic — Deluxe (A.C.) & Special Room facilities available.'
+                    ? 'Deluxe Room at our hospital. Deluxe (A.C.) & Special Room facilities available.'
                     : 'ડીલક્ષ રૂમ (એ.સી.) તથા સ્પેશ્યલ રૂમની સગવડ ઉપલબ્ધ છે.'}
                 </p>
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Hospital Photo Gallery */}
+      <section className="border-t border-[#E3EAE5] bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3E8E97]">
+              {lang === 'en' ? 'Hospital Photos' : 'હોસ્પિટલના ફોટા'}
+            </p>
+            <h2 className="font-display mt-3 text-3xl font-semibold text-[#142018] sm:text-5xl">
+              {lang === 'en' ? 'A Look Around the Hospital' : 'હોસ્પિટલની અંદરની ઝલક'}
+            </h2>
+            <LotusDivider className="my-5" />
+            <p className="text-sm leading-relaxed text-[#526158] sm:text-base">
+              {lang === 'en'
+                ? 'Photographed at our hospital in Balmukund Square. Select any photo to enlarge it.'
+                : 'બાલમુકુંદ સ્ક્વેર સ્થિત અમારી હોસ્પિટલના ફોટા. મોટો જોવા માટે ફોટા પર ક્લિક કરો.'}
+            </p>
+          </Reveal>
+
+          <PhotoGallery ids={GALLERY_PHOTO_IDS} />
         </div>
       </section>
 

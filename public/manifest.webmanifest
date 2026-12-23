@@ -1,0 +1,9 @@
+{
+  "name": "Dahegam Women's Hospital",
+  "short_name": "Dahegam Women's",
+  "start_url": ".",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#184A20",
+  "icons": [{ "src": "images/emblem-mark.png", "sizes": "600x600", "type": "image/png" }]
+}

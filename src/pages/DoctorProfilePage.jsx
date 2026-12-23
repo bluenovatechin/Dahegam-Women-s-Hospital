@@ -2,7 +2,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  CheckCircle2,
   Clock,
   FileBadge2,
   Globe,
@@ -11,18 +10,19 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { contact, doctors } from '../../data.js';
+import { contact, doctors, hospitalPhotos } from '../../data.js';
 import { DoctorCard } from '../components/DoctorCard.jsx';
 import { LotusDivider, SubtleMandalaRing } from '../components/IndianMotifs.jsx';
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { ServiceIcon } from '../components/ServiceIcon.jsx';
+import { servicePath } from '../content/treatmentGuides.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { asset } from '../utils/asset.js';
 
 const INITIALS_MAP = {
   'dr-keyur-patel': 'KP',
   'dr-kiran-parekh': 'KP',
-  'dr-akash-sutariya': 'AS',
+  'dr-aakash-sutariya': 'AS',
 };
 
 export function DoctorProfilePage() {
@@ -75,6 +75,14 @@ export function DoctorProfilePage() {
       label: { en: 'Registration No.', gu: 'રજિસ્ટ્રેશન નંબર' },
       value: doctor.registrationNumber || pendingLabel,
       muted: !doctor.registrationNumber,
+    },
+    {
+      icon: Stethoscope,
+      label: { en: 'Experience', gu: 'અનુભવ' },
+      value: doctor.experienceYears
+        ? `${doctor.experienceYears} ${lang === 'en' ? 'years' : 'વર્ષ'}`
+        : pendingLabel,
+      muted: !doctor.experienceYears,
     },
     {
       icon: Clock,
@@ -250,6 +258,19 @@ export function DoctorProfilePage() {
                 <p className="text-base leading-relaxed text-[#526158]">
                   {t(doctor.bio)}
                 </p>
+                {doctor.roomPhoto && (
+                  <figure className="mt-7">
+                    <img
+                      src={asset(hospitalPhotos[doctor.roomPhoto].src)}
+                      alt={hospitalPhotos[doctor.roomPhoto].alt}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-[1.75rem] border border-[#E3EAE5] object-cover"
+                    />
+                    <figcaption className="mt-3 px-1 text-sm font-semibold text-[#142018]">
+                      {t(hospitalPhotos[doctor.roomPhoto].title)}
+                    </figcaption>
+                  </figure>
+                )}
               </div>
             </Reveal>
 
@@ -267,7 +288,7 @@ export function DoctorProfilePage() {
                     {focusAreas.map((area) => (
                       <Link
                         key={area.id}
-                        to="/services"
+                        to={servicePath(area.id)}
                         className="group flex items-start gap-4 rounded-2xl border border-[#E3EAE5] bg-[#FAFBFA] p-5 transition-all hover:border-[#64B1B9] hover:bg-white hover:shadow-[0_14px_35px_-24px_rgba(24,74,32,0.2)]"
                       >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#184A20] shadow-xs transition-colors group-hover:bg-[#184A20] group-hover:text-white">
@@ -287,23 +308,6 @@ export function DoctorProfilePage() {
                 </div>
               </Reveal>
             )}
-
-            {/* Official Source Verification */}
-            <Reveal delay={0.1}>
-              <div className="rounded-[2rem] border border-[#E3EAE5] bg-[#FAFBFA] p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3E8E97]">
-                  {lang === 'en' ? 'Hospital Records' : 'હોસ્પિટલ સત્તાવાર નોંધ'}
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#526158]">
-                  {doctor.appearsIn.map((item) => (
-                    <li key={item.file} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#184A20]" />
-                      <span>{item.location}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
           </div>
 
           {/* Right Sidebar: Credentials & Visit Info */}

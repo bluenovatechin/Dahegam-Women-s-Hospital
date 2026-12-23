@@ -107,3 +107,8 @@
     break-inside: avoid;
   }
 }
+
+/* Keep the mobile call bar clear of the on-screen keyboard while a field is in use */
+body:has(input:focus, textarea:focus) .mobile-contact-bar {
+  display: none;
+}

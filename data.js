@@ -129,6 +129,26 @@ export const contact = {
     telHref: "tel:+918460009377",
     sources: ["IMG-20261216-WA0013.jpg", "IMG-20261216-WA0019.jpg"],
   },
+  // Digits only, with country code
+  whatsapp: "918460009377",
+  // Permanent ID (cid) of the hospital's own Google Maps listing
+  maps: {
+    link: "https://www.google.com/maps?cid=6275910534261610816",
+    embed: "https://www.google.com/maps?cid=6275910534261610816&output=embed",
+  },
+  hours: {
+    emergency: {
+      en: "Open 24/7 for emergencies and deliveries",
+      gu: "ઇમરજન્સી અને પ્રસુતિ માટે ૨૪ કલાક ખુલ્લું",
+    },
+    // Fill in when the hospital confirms, e.g. { en: "Mon–Sat, ...", gu: "..." }
+    opd: null,
+  },
+  // Independent store, not part of the hospital
+  pharmacy: {
+    en: "Krisha Medical Store is right next to the hospital for any medicines you need.",
+    gu: "જરૂરી દવાઓ માટે ક્રિષા મેડિકલ સ્ટોર હોસ્પિટલની બાજુમાં જ છે.",
+  },
   address: {
     gu: {
       full: "૩૦૧, ૩૦૨, બાલમુકુંદ સ્ક્વેર, અમીન સોસાયટી ની સામે, નેહરૂ ચોકડી પાસે, દહેગામ, ગાંધીનગર, પિન : ૩૮૨૩૦૫",
@@ -165,6 +185,7 @@ export const doctors = [
     id: "dr-keyur-patel",
     order: 1,
     photo: null,
+    roomPhoto: "consulting-room-door",
     name: {
       en: "Dr. Keyur Patel",
       gu: "ડૉ. કેયુર પટેલ",
@@ -172,8 +193,8 @@ export const doctors = [
         "Printed in Gujarati only across the provided images; English spelling is transliterated directly from ડૉ. કેયુર પટેલ.",
     },
     qualification: {
-      en: "M.S.",
-      gu: "એમ.એસ.",
+      en: "M.S. OBGY",
+      gu: "એમ.એસ. (ઓબીજીવાય)",
       letterheadCombinedVerbatim: "એમ.એસ.(ગાયનેકોલોજીસ્ટ)",
     },
     specialty: {
@@ -185,8 +206,8 @@ export const doctors = [
       gu: "પ્રસુતિ, સ્ત્રીરોગ અને સર્જિકલ સારવાર",
     },
     bio: {
-      en: "Dr. Keyur Patel (M.S.) is a specialist gynecologist at Dahegam Women's Hospital. Detailed academic background, surgical fellowships, and clinical milestones can be updated directly in data.js.",
-      gu: "ડૉ. કેયુર પટેલ (એમ.એસ.) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે. શૈક્ષણિક યોગ્યતા અને વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+      en: "Dr. Keyur Patel (M.S. OBGY) is a specialist gynecologist at Dahegam Women's Hospital.",
+      gu: "ડૉ. કેયુર પટેલ (એમ.એસ. ઓબીજીવાય) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે.",
     },
     focusAreas: [
       { id: "maternity-painless-delivery", en: "Maternity & Painless Delivery", gu: "પ્રસુતિગૃહ અને દર્દ રહિત સુવાવડ" },
@@ -214,6 +235,7 @@ export const doctors = [
     id: "dr-kiran-parekh",
     order: 2,
     photo: null,
+    roomPhoto: "director-room-door",
     name: {
       en: "Dr. Kiran Parekh",
       gu: "ડૉ. કિરણ પારેખ",
@@ -230,8 +252,8 @@ export const doctors = [
       gu: "હોસ્પિટલ સંચાલન, દર્દી સેવા અને માર્ગદર્શન",
     },
     bio: {
-      en: "Dr. Kiran Parekh serves as Managing Director of Dahegam Women's Hospital, guiding patient services and hospital operations in Dahegam, Gandhinagar. Detailed qualifications and biography can be updated directly in data.js.",
-      gu: "ડૉ. કિરણ પારેખ દહેગામ વુમન્સ હોસ્પિટલમાં મેનેજિંગ ડિરેક્ટર તરીકે હોસ્પિટલ સંચાલન અને દર્દી સેવાઓનું માર્ગદર્શન આપે છે. વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+      en: "Dr. Kiran Parekh serves as Managing Director of Dahegam Women's Hospital, guiding patient services and hospital operations in Dahegam, Gandhinagar.",
+      gu: "ડૉ. કિરણ પારેખ દહેગામ વુમન્સ હોસ્પિટલમાં મેનેજિંગ ડિરેક્ટર તરીકે હોસ્પિટલ સંચાલન અને દર્દી સેવાઓનું માર્ગદર્શન આપે છે.",
     },
     focusAreas: [
       { id: "deluxe-and-special-rooms", en: "Deluxe (A.C.) & Special Room Care", gu: "ડીલક્ષ રૂમ (એ.સી.) તથા સ્પેશ્યલ રૂમની સગવડ" },
@@ -251,11 +273,12 @@ export const doctors = [
     ],
   },
   {
-    id: "dr-akash-sutariya",
+    id: "dr-aakash-sutariya",
     order: 3,
     photo: null,
+    roomPhoto: "consulting-room-door",
     name: {
-      en: "Dr. Akash Sutariya",
+      en: "Dr. Aakash Sutariya",
       enPrintedVerbatim: "Dr.Akash Sutariya",
       gu: "ડૉ. આકાશ સુતરીયા",
     },
@@ -274,8 +297,8 @@ export const doctors = [
       gu: "પ્રસુતિ, વંધ્યત્વ નિવારણ, લેપ્રોસ્કોપી અને સ્ત્રીરોગ સારવાર",
     },
     bio: {
-      en: "Dr. Akash Sutariya (M.B.D.G.O.) is a specialist gynecologist at Dahegam Women's Hospital, featured across the hospital's official cover, services brochure, and letterhead. Detailed training and clinical biography can be updated directly in data.js.",
-      gu: "ડૉ. આકાશ સુતરીયા (એમ.બી.ડી.જી.ઓ.) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે. શૈક્ષણિક યોગ્યતા અને વિગતવાર પરિચય અહીં ઉમેરી શકાય છે.",
+      en: "Dr. Aakash Sutariya (M.B.D.G.O.) is a specialist gynecologist at Dahegam Women's Hospital.",
+      gu: "ડૉ. આકાશ સુતરીયા (એમ.બી.ડી.જી.ઓ.) દહેગામ વુમન્સ હોસ્પિટલમાં નિષ્ણાત ગાયનેકોલોજીસ્ટ છે.",
     },
     focusAreas: [
       { id: "maternity-painless-delivery", en: "Maternity & Painless Delivery", gu: "પ્રસુતિગૃહ અને દર્દ રહિત સુવાવડ" },
@@ -636,19 +659,125 @@ export const patientIntakeFields = [
 ];
 
 /**
+ * Real photographs of the hospital, cropped from the originals in DWH/.
+ * Names follow the signboards on site where a room has one.
+ */
+export const hospitalPhotos = {
+  'reception': {
+    src: 'images/hospital/reception.webp',
+    title: { en: 'Reception', gu: 'રિસેપ્શન' },
+    alt: 'Reception desk with the hospital name on the wall behind it',
+  },
+  'waiting-lounge': {
+    src: 'images/hospital/waiting-lounge.webp',
+    title: { en: 'Waiting Lounge', gu: 'વેઇટિંગ લાઉન્જ' },
+    alt: 'Waiting area with a long cushioned sofa beside a large window',
+  },
+  'consulting-room': {
+    src: 'images/hospital/consulting-room.webp',
+    title: { en: 'Consulting Room', gu: 'કન્સલ્ટીંગ રૂમ' },
+    alt: 'Consulting room with a doctor’s desk and patient chairs',
+  },
+  'sonography': {
+    src: 'images/hospital/sonography.webp',
+    title: { en: 'Sonography Room', gu: 'સોનોગ્રાફી રૂમ' },
+    alt: 'Ultrasound machine beside the examination bed',
+  },
+  'operation-theatre': {
+    src: 'images/hospital/operation-theatre.webp',
+    title: { en: 'Operation Theatre', gu: 'ઓપરેશન થિયેટર' },
+    alt: 'Operation theatre with operating table, overhead light and equipment',
+  },
+  'baby-warmer': {
+    src: 'images/hospital/baby-warmer.webp',
+    title: { en: 'Newborn Warmer', gu: 'નવજાત શિશુ માટે વોર્મર' },
+    alt: 'Radiant warmer for newborn babies',
+  },
+  'deluxe-room': {
+    src: 'images/hospital/deluxe-room.webp',
+    title: { en: 'Deluxe Room', gu: 'ડીલક્ષ રૂમ' },
+    alt: 'Deluxe room with two beds and a family sofa by the window',
+  },
+  'patient-bed': {
+    src: 'images/hospital/patient-bed.webp',
+    title: { en: 'Patient Bed', gu: 'દર્દી માટે બેડ' },
+    alt: 'Adjustable patient bed with a bedside cabinet',
+  },
+  'baby-cradle': {
+    src: 'images/hospital/baby-cradle.webp',
+    title: { en: 'Baby Cradle & Family Sofa', gu: 'પારણું અને સોફા' },
+    alt: 'Baby cradle next to the family sofa in a patient room',
+  },
+  'pharmacy': {
+    src: 'images/hospital/pharmacy.webp',
+    title: { en: 'Krisha Medical Store', gu: 'ક્રિષા મેડિકલ સ્ટોર' },
+    note: { en: 'Next to the hospital', gu: 'હોસ્પિટલની બાજુમાં' },
+    alt: 'Krisha Medical Store counter with stocked medicine shelves',
+  },
+  'labour-room': {
+    src: 'images/hospital/labour-room.webp',
+    title: { en: 'Labour Room', gu: 'લેબર રૂમ' },
+    alt: 'Labour room with delivery bed, overhead light and supplies',
+  },
+  'deluxe-room-view': {
+    src: 'images/hospital/deluxe-room-view.webp',
+    title: { en: 'Deluxe Room, Second View', gu: 'ડીલક્ષ રૂમ, બીજો દેખાવ' },
+    alt: 'Deluxe room seen from the window side, with two beds, cabinet and air conditioner',
+  },
+  'suite-deluxe-signs': {
+    src: 'images/hospital/suite-deluxe-signs.webp',
+    title: { en: 'Suite & Deluxe Rooms', gu: 'સ્યુટ અને ડીલક્ષ રૂમ' },
+    alt: 'Door signs for Suite Room 1 and Deluxe Room 3',
+  },
+  'director-room': {
+    src: 'images/hospital/director-room.webp',
+    title: { en: 'Director Room', gu: 'ડિરેક્ટર રૂમ' },
+    alt: 'Director room with a long maroon sofa and framed devotional artwork',
+  },
+  'director-room-door': {
+    src: 'images/hospital/director-room-door.webp',
+    title: { en: 'Director Room Entrance', gu: 'ડિરેક્ટર રૂમનો પ્રવેશ' },
+    alt: 'Glass door of the director room marked Dr. Kiran Parekh, Managing Director',
+  },
+  'consulting-room-door': {
+    src: 'images/hospital/consulting-room-door.webp',
+    title: { en: 'Consulting Room Entrance', gu: 'કન્સલ્ટીંગ રૂમનો પ્રવેશ' },
+    alt: 'Glass door of the consulting room marked Dr. Keyur Patel and Dr. Aakash Sutariya',
+  },
+  'entrance': {
+    src: 'images/hospital/entrance.webp',
+    title: { en: 'Hospital Entrance', gu: 'હોસ્પિટલનો પ્રવેશદ્વાર' },
+    alt: 'Hospital entrance with the Dahegam Women’s Hospital sign in Gujarati above glass doors',
+  },
+};
+
+/** Transcribed from the notice board displayed at reception. */
+export const pndtNotice = {
+  title: { en: 'Important Notice', gu: 'મહત્વની સૂચના' },
+  lines: [
+    {
+      en: 'Sex determination of the foetus is not done here. It is a punishable offence under the PC & PNDT Act, 1994.',
+      gu: 'અત્રે ગર્ભસ્થ શિશુનું જાતિ પરીક્ષણ (બાબો કે બેબી) કરવામાં આવતું નથી. આવું જાતિ પરીક્ષણ કરવું એ ધી પીસી એન્ડ પીએનડીટી એક્ટ-૧૯૯૪ મુજબ સજાપાત્ર ગુન્હો છે.',
+    },
+    {
+      en: 'Asking for sex determination of the foetus is also an offence under the PC & PNDT Act, 1994.',
+      gu: 'ગર્ભસ્થ શિશુના જાતિ પરીક્ષણની માંગણી કરવી તે પણ ધી પીસી એન્ડ પીએનડીટી એક્ટ-૧૯૯૪ મુજબ સજાપાત્ર ગુન્હો છે.',
+    },
+  ],
+};
+
+/**
  * Common website details NOT present in any of the provided images.
  * Collect these from the hospital before publishing the website.
  */
 export const missingInfoChecklist = [
-  "OPD consultation timings & days (and whether 24x7 emergency/delivery is available)",
+  "OPD consultation timings & days (fill in contact.hours.opd)",
   "State name confirmation (address prints Gandhinagar, Pin 382305)",
-  "Exact English spelling confirmation for Dr. Keyur Patel (only printed in Gujarati)",
-  "Clarification of Dr. Akash Sutariya's printed degree format (printed as M.B.D.G.O.)",
+  "Clarification of Dr. Aakash Sutariya's printed degree format (printed as M.B.D.G.O.)",
   "Doctor profile photos, biographies, years of experience, and medical registration numbers",
   "Email address, WhatsApp availability on +91 84600 09377, and secondary/emergency phone number",
   "Google Maps location link / GPS coordinates",
   "Social media links (Instagram, Facebook, YouTube, etc.)",
-  "Hospital interior/exterior/room photos (Deluxe A.C., Special Room, OT, Sonography)",
   "Insurance / cashless / government scheme tie-ups (if any)",
 ];
 

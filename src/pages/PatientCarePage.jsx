@@ -2,10 +2,11 @@ import { motion } from 'framer-motion';
 import { Clock, Printer } from 'lucide-react';
 import { useState } from 'react';
 import { pregnancyDietChart } from '../../data.js';
-import { LotusDivider } from '../components/IndianMotifs.jsx';
+// import { DueDateCalculator } from '../components/DueDateCalculator.jsx';
+// import { LotusDivider } from '../components/IndianMotifs.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { PcosInteractiveDiagram } from '../components/PcosInteractiveDiagram.jsx';
-import { PageTransition, Reveal } from '../components/Reveal.jsx';
+// import { PcosInteractiveDiagram } from '../components/PcosInteractiveDiagram.jsx';
+import { PageTransition /*, Reveal */ } from '../components/Reveal.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 export function PatientCarePage() {
@@ -24,8 +25,8 @@ export function PatientCarePage() {
         title={t(pregnancyDietChart.title)}
         subtitle={
           lang === 'en'
-            ? 'Official daily antenatal nutrition plan and interactive ovary & PCOS educational guide.'
-            : 'હોસ્પિટલની સત્તાવાર ગર્ભાવસ્થા આહાર માર્ગદર્શિકા અને અંડાશય (PCOS) ની સમજણ.'
+            ? 'The hospital’s daily pregnancy diet chart, from early morning to bedtime.'
+            : 'હોસ્પિટલનો દૈનિક ગર્ભાવસ્થા આહાર ચાર્ટ, સવારથી રાત સુધી.'
         }
       />
 
@@ -157,8 +158,15 @@ export function PatientCarePage() {
         </div>
       </section>
 
-      {/* INTERACTIVE PCOS / OVARY GUIDE */}
-      {/* <section className="no-print border-t border-[#E3EAE5] bg-[#FAFBFA] py-20 sm:py-24">
+      {/* HIDDEN FOR NOW: due date calculator and PCOS guide. To show them again, uncomment this
+          block and its imports, and mention them in the page text (HomePage, seo.js, legal.js).
+      <section className="no-print border-t border-[#E3EAE5] bg-[#FAFBFA] py-16 sm:py-20">
+        <Reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <DueDateCalculator />
+        </Reveal>
+      </section>
+
+      <section className="no-print border-t border-[#E3EAE5] bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3E8E97]">

@@ -1,12 +1,14 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, MapPin, Phone, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, MapPin, Phone, Sparkles } from 'lucide-react';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { contact, doctors, hospital, pregnancyDietChart, services } from '../../data.js';
 import { DoctorCard } from '../components/DoctorCard.jsx';
 import { LotusDivider, SubtleMandalaRing } from '../components/IndianMotifs.jsx';
+import { PhotoCard } from '../components/PhotoCard.jsx';
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { ServiceIcon } from '../components/ServiceIcon.jsx';
+import { getGuideByService, servicePath } from '../content/treatmentGuides.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { asset } from '../utils/asset.js';
 
@@ -18,6 +20,8 @@ const FEATURED_SERVICE_IDS = [
   'sonography-department',
   'uterine-cancer-screening-treatment',
 ];
+
+const PREVIEW_PHOTO_IDS = ['deluxe-room', 'reception', 'waiting-lounge', 'operation-theatre', 'baby-warmer'];
 
 export function HomePage() {
   const { lang, t } = useLanguage();
@@ -150,12 +154,23 @@ export function HomePage() {
               </Link>
             </motion.div>
 
+            {/* Emergency availability */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.36 }}
+              className="mt-7 flex items-center gap-2 text-sm font-semibold text-[#184A20]"
+            >
+              <Clock className="h-4 w-4 shrink-0 text-[#3E8E97]" />
+              <span>{t(contact.hours.emergency)}</span>
+            </motion.p>
+
             {/* Subtle location micro-note */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-8 flex items-start gap-2 text-xs text-[#67766C]"
+              className="mt-3 flex items-start gap-2 text-xs text-[#67766C]"
             >
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#409FCB]" />
               <span>
@@ -207,7 +222,7 @@ export function HomePage() {
                   </p>
                   <p className="text-[11px] text-[#526158]">
                     {lang === 'en'
-                      ? 'Dr. Keyur Patel · Dr. Kiran Parekh · Dr. Akash Sutariya'
+                      ? 'Dr. Keyur Patel · Dr. Kiran Parekh · Dr. Aakash Sutariya'
                       : 'ડૉ. કેયુર પટેલ · ડૉ. કિરણ પારેખ · ડૉ. આકાશ સુતરીયા'}
                   </p>
                 </div>
@@ -259,7 +274,7 @@ export function HomePage() {
             {featuredServices.map((service) => (
               <StaggerItem key={service.id}>
                 <Link
-                  to="/services"
+                  to={servicePath(service.id)}
                   className="group flex h-full flex-col rounded-[1.75rem] border border-[#E6ECE8] bg-white p-7 transition-all duration-400 hover:-translate-y-1 hover:border-[#64B1B9] hover:shadow-[0_18px_45px_-28px_rgba(24,74,32,0.22)]"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F7F4] text-[#184A20] transition-colors duration-300 group-hover:bg-[#184A20] group-hover:text-white">
@@ -272,7 +287,15 @@ export function HomePage() {
                     {lang === 'en' ? service.title.gu : service.title.en}
                   </p>
                   <div className="mt-auto pt-6 inline-flex items-center gap-1 text-xs font-semibold text-[#3E8E97] opacity-85 group-hover:opacity-100">
-                    <span>{lang === 'en' ? 'View all 12 facilities' : 'તમામ સુવિધાઓ જુઓ'}</span>
+                    <span>
+                      {getGuideByService(service.id)
+                        ? lang === 'en'
+                          ? 'Read more'
+                          : 'વધુ વાંચો'
+                        : lang === 'en'
+                          ? 'View all 12 facilities'
+                          : 'તમામ સુવિધાઓ જુઓ'}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </Link>
@@ -350,8 +373,8 @@ export function HomePage() {
             <LotusDivider align="left" className="my-5" />
             <p className="text-base leading-relaxed text-[#526158]">
               {lang === 'en'
-                ? 'Explore our structured 7-slot daily pregnancy nutrition guide directly from the hospital handbook — along with an interactive Healthy Ovary vs. Polycystic Ovary (PCOS) anatomy guide.'
-                : 'હોસ્પિટલની માર્ગદર્શિકા મુજબ સવારથી રાત સુધીનો સંપૂર્ણ ૭-ભાગનો ગર્ભાવસ્થા આહાર ચાર્ટ અને સ્વસ્થ અંડાશય વિરુદ્ધ પોલીસિસ્ટિક અંડાશય (PCOS) ની સમજણ.'}
+                ? 'Explore our structured 7-slot daily pregnancy nutrition guide directly from the hospital handbook.'
+                : 'હોસ્પિટલની માર્ગદર્શિકા મુજબ સવારથી રાત સુધીનો સંપૂર્ણ ૭-ભાગનો ગર્ભાવસ્થા આહાર ચાર્ટ.'}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3.5">
@@ -360,7 +383,7 @@ export function HomePage() {
                 className="group inline-flex items-center gap-2 rounded-full bg-[#184A20] px-7 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#113517]"
               >
                 <span>
-                  {lang === 'en' ? 'Open Diet Chart & PCOS Guide' : 'આહાર ચાર્ટ અને માર્ગદર્શિકા જુઓ'}
+                  {lang === 'en' ? 'Open Diet Chart' : 'આહાર ચાર્ટ જુઓ'}
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -369,8 +392,39 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* HOSPITAL PHOTOS PREVIEW */}
+      <section className="border-y border-[#E3EAE5] bg-[#FAFBFA] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3E8E97]">
+                {lang === 'en' ? 'Hospital Photos' : 'હોસ્પિટલના ફોટા'}
+              </p>
+              <h2 className="font-display mt-3 text-3xl font-semibold text-[#142018] sm:text-5xl">
+                {lang === 'en' ? 'See Where You Will Be Cared For' : 'અમારી હોસ્પિટલ જુઓ'}
+              </h2>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#184A20] hover:text-[#3E8E97] transition-colors"
+            >
+              <span>{lang === 'en' ? 'More Hospital Photos' : 'વધુ ફોટા જુઓ'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+
+          <StaggerGroup className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
+            {PREVIEW_PHOTO_IDS.map((id, idx) => (
+              <StaggerItem key={id} className={idx === 0 ? 'col-span-2 lg:row-span-2' : ''}>
+                <PhotoCard id={id} fill={idx === 0} />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
       {/* VISIT & CALL BANNER */}
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#184A20] px-7 py-14 text-center text-white shadow-[0_28px_70px_-30px_rgba(24,74,32,0.55)] sm:px-14 sm:py-20">
             <div

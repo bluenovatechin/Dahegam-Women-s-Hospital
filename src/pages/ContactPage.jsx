@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, CheckCircle2, Copy, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, ChevronDown, Clock, Copy, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useState } from 'react';
-import { contact, hospital, patientIntakeFields } from '../../data.js';
+import { Link } from 'react-router-dom';
+import { contact, hospitalPhotos, patientIntakeFields } from '../../data.js';
 import { LotusDivider } from '../components/IndianMotifs.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { PageTransition, Reveal } from '../components/Reveal.jsx';
+import { faqs } from '../content/faqs.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { asset } from '../utils/asset.js';
+import { greeting, whatsappUrl } from '../utils/whatsapp.js';
 
 export function ContactPage() {
   const { lang, t } = useLanguage();
@@ -14,9 +18,14 @@ export function ContactPage() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${hospital.name.en}, ${contact.address.en.full}`
-  )}`;
+  const inquiryUrl = whatsappUrl(
+    [
+      lang === 'en' ? 'Hello, please call me back about a consultation.' : 'નમસ્તે, પરામર્શ માટે મને ફોન કરશો.',
+      ...['name', 'mobile', 'age', 'address']
+        .filter((id) => form[id].trim())
+        .map((id) => `${t(patientIntakeFields.find((f) => f.id === id).label)}: ${form[id].trim()}`),
+    ].join('\n')
+  );
 
   const handleCopy = async (text, key) => {
     try {
@@ -48,6 +57,7 @@ export function ContactPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    window.open(inquiryUrl, '_blank', 'noopener');
     setSubmitted(true);
   };
 
@@ -99,6 +109,15 @@ export function ContactPage() {
                   <Phone className="h-3.5 w-3.5" />
                   <span>{lang === 'en' ? 'Call Now' : 'હવે કૉલ કરો'}</span>
                 </a>
+                <a
+                  href={whatsappUrl(t(greeting))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#184A20] bg-white px-5 py-2.5 text-xs font-semibold text-[#184A20] transition-colors hover:bg-[#F5F9F6]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>WhatsApp</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(contact.phone.display, 'phone')}
@@ -120,7 +139,15 @@ export function ContactPage() {
             </div>
 
             {/* Address Card */}
-            <div className="rounded-[2rem] border border-[#E3EAE5] bg-white p-7 shadow-[0_14px_45px_-28px_rgba(24,74,32,0.16)]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#E3EAE5] bg-white p-7 shadow-[0_14px_45px_-28px_rgba(24,74,32,0.16)]">
+              <img
+                src={asset(hospitalPhotos.entrance.src)}
+                alt={hospitalPhotos.entrance.alt}
+                width="1400"
+                height="1050"
+                loading="lazy"
+                className="-mx-7 -mt-7 mb-7 aspect-[5/3] w-[calc(100%+3.5rem)] max-w-none object-cover object-top"
+              />
               <div className="flex items-start gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EFF7F8] text-[#3E8E97]">
                   <MapPin className="h-5 w-5" />
@@ -135,12 +162,15 @@ export function ContactPage() {
                   <p className="font-gu mt-3 text-sm leading-relaxed text-[#526158] border-t border-[#EDF2EE] pt-3">
                     {contact.address.gu.full}
                   </p>
+                  <p className="mt-3 border-t border-[#EDF2EE] pt-3 text-sm leading-relaxed text-[#526158]">
+                    {t(contact.pharmacy)}
+                  </p>
                 </div>
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <a
-                  href={mapsUrl}
+                  href={contact.maps.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF7F8] px-4.5 py-2.5 text-xs font-semibold text-[#1A6481] hover:bg-[#1A6481] hover:text-white transition-colors"
@@ -195,20 +225,22 @@ export function ContactPage() {
                     <CheckCircle2 className="h-6 w-6" />
                   </span>
                   <h3 className="font-display mt-4 text-2xl font-semibold text-[#142018]">
-                    {lang === 'en' ? 'Details Recorded (Preview)' : 'વિગત નોંધાઈ ગઈ છે'}
+                    {lang === 'en' ? 'One Last Step' : 'હવે છેલ્લું પગલું'}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#526158]">
                     {lang === 'en'
-                      ? `Thank you, ${form.name}. Online form submission is in preview mode (not yet connected to a hospital email/backend). For immediate appointment confirmation, please call ${contact.phone.display}.`
-                      : `આભાર, ${form.name}. ઓનલાઈન ફોર્મ હાલમાં પ્રિવ્યૂ મોડમાં છે. તાત્કાલિક એપોઇન્ટમેન્ટ માટે કૃપા કરીને ${contact.phone.display} પર કૉલ કરો.`}
+                      ? `Press send in WhatsApp to send your details to the hospital. If WhatsApp did not open, use the button below or call ${contact.phone.display}.`
+                      : `આપની વિગત હોસ્પિટલને મોકલવા WhatsApp માં સેન્ડ દબાવો. WhatsApp ન ખુલે તો નીચેનું બટન દબાવો અથવા ${contact.phone.display} પર કૉલ કરો.`}
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a
-                      href={contact.phone.telHref}
+                      href={inquiryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-[#184A20] px-6 py-3 text-sm font-medium text-white"
                     >
-                      <Phone className="h-4 w-4" />
-                      <span>{contact.phone.display}</span>
+                      <MessageCircle className="h-4 w-4" />
+                      <span>{lang === 'en' ? 'Open WhatsApp' : 'WhatsApp ખોલો'}</span>
                     </a>
                     <button
                       type="button"
@@ -233,6 +265,7 @@ export function ContactPage() {
                     </label>
                     <input
                       id="patient-name"
+                      autoComplete="name"
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -252,6 +285,7 @@ export function ContactPage() {
                       </label>
                       <input
                         id="patient-mobile"
+                        autoComplete="tel"
                         type="tel"
                         value={form.mobile}
                         onChange={(e) => setForm({ ...form, mobile: e.target.value })}
@@ -293,6 +327,7 @@ export function ContactPage() {
                     </label>
                     <textarea
                       id="patient-address"
+                      autoComplete="street-address"
                       rows="3"
                       value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -307,13 +342,86 @@ export function ContactPage() {
                     type="submit"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#184A20] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(24,74,32,0.45)] transition-all hover:bg-[#113517] cursor-pointer sm:w-auto"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>{lang === 'en' ? 'Submit Inquiry' : 'વિગત મોકલો'}</span>
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{lang === 'en' ? 'Send on WhatsApp' : 'WhatsApp પર મોકલો'}</span>
                   </button>
+                  <p className="text-sm leading-relaxed text-[#526158]">
+                    {lang === 'en'
+                      ? 'This opens WhatsApp with your details filled in. '
+                      : 'આપની વિગતો સાથે WhatsApp ખુલશે. '}
+                    <Link to="/privacy" className="font-semibold text-[#184A20] underline">
+                      {lang === 'en' ? 'Privacy Policy' : 'પ્રાઇવસી પોલિસી'}
+                    </Link>
+                  </p>
                 </form>
               )}
             </div>
+
+            {/* Hospital Hours */}
+            <div className="mt-6 rounded-[2rem] border border-[#E3EAE5] bg-[#FAFBFA] p-7 sm:px-10">
+              <div className="flex items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EFF7F8] text-[#3E8E97]">
+                  <Clock className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3E8E97]">
+                    {lang === 'en' ? 'Hospital Hours' : 'હોસ્પિટલનો સમય'}
+                  </h2>
+                  <p className="mt-2 text-sm font-semibold text-[#184A20]">
+                    {t(contact.hours.emergency)}
+                  </p>
+                  <p className="mt-3 border-t border-[#E3EAE5] pt-3 text-sm text-[#526158]">
+                    <span className="font-semibold text-[#142018]">
+                      {lang === 'en' ? 'OPD timings: ' : 'ઓપીડીનો સમય: '}
+                    </span>
+                    {contact.hours.opd
+                      ? t(contact.hours.opd)
+                      : lang === 'en'
+                        ? 'please call reception to confirm'
+                        : 'જાણવા માટે રિસેપ્શન પર કૉલ કરો'}
+                  </p>
+                </div>
+              </div>
+            </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Map */}
+      <section className="bg-white pb-16 sm:pb-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-semibold text-[#142018] sm:text-4xl">
+            {lang === 'en' ? 'Find Us on the Map' : 'નકશામાં અમારું સ્થાન'}
+          </h2>
+          <LotusDivider align="left" className="my-5" />
+          <iframe
+            src={`${contact.maps.embed}&hl=${lang}`}
+            title={lang === 'en' ? 'Map showing the hospital location' : 'હોસ્પિટલનું સ્થાન બતાવતો નકશો'}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-80 w-full rounded-[2rem] border border-[#E3EAE5] bg-[#F5F9F6] sm:h-[420px]"
+          />
+        </div>
+      </section>
+
+      {/* Common Questions */}
+      <section className="border-t border-[#E3EAE5] bg-[#FAFBFA] py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-center text-3xl font-semibold text-[#142018] sm:text-4xl">
+            {lang === 'en' ? 'Common Questions' : 'વારંવાર પૂછાતા પ્રશ્નો'}
+          </h2>
+          <LotusDivider className="my-5" />
+          <div className="divide-y divide-[#E3EAE5] border-y border-[#E3EAE5]">
+            {faqs.map((faq) => (
+              <details key={faq.q.en} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-semibold text-[#142018] hover:text-[#184A20] [&::-webkit-details-marker]:hidden">
+                  <span>{t(faq.q)}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#3E8E97] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-6 text-base leading-relaxed text-[#526158]">{t(faq.a)}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </PageTransition>
