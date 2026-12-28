@@ -94,7 +94,7 @@ export function ContactPage() {
                   </p>
                   <a
                     href={contact.phone.telHref}
-                    className="font-display text-2xl font-semibold text-[#142018] tabular-nums hover:text-[#184A20]"
+                    className="font-num text-xl font-bold text-[#142018] hover:text-[#184A20] sm:text-2xl"
                   >
                     {contact.phone.display}
                   </a>

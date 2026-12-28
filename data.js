@@ -232,49 +232,8 @@ export const doctors = [
     ],
   },
   {
-    id: "dr-kiran-parekh",
-    order: 2,
-    photo: null,
-    roomPhoto: "director-room-door",
-    name: {
-      en: "Dr. Kiran Parekh",
-      gu: "ડૉ. કિરણ પારેખ",
-      nameNote:
-        "Printed in Gujarati as ડૉ. કિરણ પારેખ on the shared hospital banner screenshot; English spelling is transliterated directly.",
-    },
-    qualification: null,
-    specialty: {
-      en: "Managing Director",
-      gu: "મેનેજિંગ ડિરેક્ટર",
-    },
-    tagline: {
-      en: "Hospital Leadership, Patient Care & Administration",
-      gu: "હોસ્પિટલ સંચાલન, દર્દી સેવા અને માર્ગદર્શન",
-    },
-    bio: {
-      en: "Dr. Kiran Parekh serves as Managing Director of Dahegam Women's Hospital, guiding patient services and hospital operations in Dahegam, Gandhinagar.",
-      gu: "ડૉ. કિરણ પારેખ દહેગામ વુમન્સ હોસ્પિટલમાં મેનેજિંગ ડિરેક્ટર તરીકે હોસ્પિટલ સંચાલન અને દર્દી સેવાઓનું માર્ગદર્શન આપે છે.",
-    },
-    focusAreas: [
-      { id: "deluxe-and-special-rooms", en: "Deluxe (A.C.) & Special Room Care", gu: "ડીલક્ષ રૂમ (એ.સી.) તથા સ્પેશ્યલ રૂમની સગવડ" },
-      { id: "maternity-painless-delivery", en: "Patient Experience & Maternity Support", gu: "પ્રસુતિ અને દર્દી સેવા વ્યવસ્થાપન" },
-      { id: "infertility-treatment-center", en: "Hospital Programs & Outreach", gu: "હોસ્પિટલ સેવાઓ અને આરોગ્ય માર્ગદર્શન" },
-      { id: "family-planning-center", en: "Community Women's Health", gu: "મહિલા આરોગ્ય અને પરિવાર કલ્યાણ" },
-    ],
-    registrationNumber: null,
-    experienceYears: null,
-    consultationTimings: null,
-    languages: ["English", "ગુજરાતી", "हिन्दी"],
-    appearsIn: [
-      {
-        file: "media_1797998603873_9440a0ae.jpg",
-        location: "Hospital banner screenshot (ડૉ. કિરણ પારેખ — Managing Director)",
-      },
-    ],
-  },
-  {
     id: "dr-aakash-sutariya",
-    order: 3,
+    order: 2,
     photo: null,
     roomPhoto: "consulting-room-door",
     name: {
@@ -322,6 +281,47 @@ export const doctors = [
       {
         file: "IMG-20261216-WA0019.jpg",
         location: "Official letterhead, top-right (Gujarati)",
+      },
+    ],
+  },
+  {
+    id: "dr-kiran-parekh",
+    order: 3,
+    photo: null,
+    roomPhoto: "director-room-door",
+    name: {
+      en: "Dr. Kiran Parekh",
+      gu: "ડૉ. કિરણ પારેખ",
+      nameNote:
+        "Printed in Gujarati as ડૉ. કિરણ પારેખ on the shared hospital banner screenshot; English spelling is transliterated directly.",
+    },
+    qualification: null,
+    specialty: {
+      en: "Managing Director",
+      gu: "મેનેજિંગ ડિરેક્ટર",
+    },
+    tagline: {
+      en: "Hospital Leadership, Patient Care & Administration",
+      gu: "હોસ્પિટલ સંચાલન, દર્દી સેવા અને માર્ગદર્શન",
+    },
+    bio: {
+      en: "Dr. Kiran Parekh serves as Managing Director of Dahegam Women's Hospital, guiding patient services and hospital operations in Dahegam, Gandhinagar.",
+      gu: "ડૉ. કિરણ પારેખ દહેગામ વુમન્સ હોસ્પિટલમાં મેનેજિંગ ડિરેક્ટર તરીકે હોસ્પિટલ સંચાલન અને દર્દી સેવાઓનું માર્ગદર્શન આપે છે.",
+    },
+    focusAreas: [
+      { id: "deluxe-and-special-rooms", en: "Deluxe (A.C.) & Special Room Care", gu: "ડીલક્ષ રૂમ (એ.સી.) તથા સ્પેશ્યલ રૂમની સગવડ" },
+      { id: "maternity-painless-delivery", en: "Patient Experience & Maternity Support", gu: "પ્રસુતિ અને દર્દી સેવા વ્યવસ્થાપન" },
+      { id: "infertility-treatment-center", en: "Hospital Programs & Outreach", gu: "હોસ્પિટલ સેવાઓ અને આરોગ્ય માર્ગદર્શન" },
+      { id: "family-planning-center", en: "Community Women's Health", gu: "મહિલા આરોગ્ય અને પરિવાર કલ્યાણ" },
+    ],
+    registrationNumber: null,
+    experienceYears: null,
+    consultationTimings: null,
+    languages: ["English", "ગુજરાતી", "हिन्दी"],
+    appearsIn: [
+      {
+        file: "media_1797998603873_9440a0ae.jpg",
+        location: "Hospital banner screenshot (ડૉ. કિરણ પારેખ — Managing Director)",
       },
     ],
   },

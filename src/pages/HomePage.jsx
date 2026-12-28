@@ -222,8 +222,8 @@ export function HomePage() {
                   </p>
                   <p className="text-[11px] text-[#526158]">
                     {lang === 'en'
-                      ? 'Dr. Keyur Patel · Dr. Kiran Parekh · Dr. Aakash Sutariya'
-                      : 'ડૉ. કેયુર પટેલ · ડૉ. કિરણ પારેખ · ડૉ. આકાશ સુતરીયા'}
+                      ? 'Dr. Keyur Patel · Dr. Aakash Sutariya · Dr. Kiran Parekh'
+                      : 'ડૉ. કેયુર પટેલ · ડૉ. આકાશ સુતરીયા · ડૉ. કિરણ પારેખ'}
                   </p>
                 </div>
               </motion.div>
@@ -238,7 +238,7 @@ export function HomePage() {
           <StaggerGroup className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {trustHighlights.map((stat) => (
               <StaggerItem key={stat.value} className="text-center">
-                <p className="font-display text-3xl font-semibold text-[#184A20] sm:text-4xl">
+                <p className="font-num text-2xl font-bold text-[#184A20] sm:text-3xl">
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-[#526158] sm:text-sm">

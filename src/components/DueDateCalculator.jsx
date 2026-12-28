@@ -76,7 +76,7 @@ export function DueDateCalculator() {
             <p className="text-sm font-semibold text-[#526158]">
               {lang === 'en' ? 'Estimated due date' : 'ડિલિવરીની અંદાજિત તારીખ'}
             </p>
-            <p className="font-display mt-1 text-3xl font-semibold text-[#184A20] sm:text-4xl">
+            <p className="font-num mt-1 text-2xl font-bold text-[#184A20] sm:text-3xl">
               {dueDate}
             </p>
             <p className="mt-3 text-sm text-[#526158]">

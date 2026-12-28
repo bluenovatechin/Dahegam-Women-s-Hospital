@@ -96,18 +96,18 @@ export function PatientCarePage() {
               >
                 <div className="grid md:grid-cols-12">
                   {/* Meal Time Header */}
-                  <div className="flex items-center gap-3 border-b border-[#ECF1EE] bg-[#F5F9F6] px-6 py-4 md:col-span-3 md:flex-col md:items-start md:justify-center md:border-b-0 md:border-r">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#184A20] shadow-xs">
+                  <div className="flex items-center gap-3 bg-[#184A20] px-6 py-4 text-white md:col-span-3 md:flex-col md:items-start md:justify-center">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
                       <Clock className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3E8E97]">
+                      <p className="font-num text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A7D7DC]">
                         {String(meal.order).padStart(2, '0')}
                       </p>
-                      <h3 className="text-base font-semibold text-[#184A20]">
+                      <h3 className="text-base font-semibold text-white">
                         {t(meal.mealTime)}
                       </h3>
-                      <p className="font-gu text-xs text-[#6B7B71]">
+                      <p className="font-gu text-xs text-white/80">
                         {lang === 'en' ? meal.mealTime.gu : meal.mealTime.en}
                       </p>
                     </div>

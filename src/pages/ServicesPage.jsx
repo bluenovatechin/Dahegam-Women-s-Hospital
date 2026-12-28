@@ -96,7 +96,7 @@ export function ServicesPage() {
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F2F7F4] text-[#184A20] transition-colors group-hover:bg-[#184A20] group-hover:text-white">
                       <ServiceIcon id={service.id} className="h-5 w-5" />
                     </span>
-                    <span className="font-display text-lg font-medium text-[#B8C7BE] tabular-nums">
+                    <span className="font-num text-sm font-semibold text-[#7A8F82]">
                       {String(service.order).padStart(2, '0')}
                     </span>
                   </div>
